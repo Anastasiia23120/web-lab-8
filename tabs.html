@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Завдання 1 — Таби (Варіант 10)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Завдання 1: Функціональні таби на базі &lt;table&gt;</h1>
+      <p class="subtitle">
+        Натисніть на одну з 5 вкладок, щоб змінити форматований текст, стиль
+        блоку та зображення.
+      </p>
+
+      <table class="tabs-table">
+        <tr>
+          <td id="tab-btn-1" class="tab-cell active-tab" onclick="switchTab(1)">
+            Назва 1: Frontend
+          </td>
+          <td id="tab-btn-2" class="tab-cell" onclick="switchTab(2)">
+            Назва 2: UI/UX
+          </td>
+          <td id="tab-btn-3" class="tab-cell" onclick="switchTab(3)">
+            Назва 3: Python
+          </td>
+          <td id="tab-btn-4" class="tab-cell" onclick="switchTab(4)">
+            Назва 4: Маркетинг
+          </td>
+          <td id="tab-btn-5" class="tab-cell" onclick="switchTab(5)">
+            Назва 5: Фріланс
+          </td>
+        </tr>
+        <tr>
+          <td colspan="5" id="tab-content-box" class="tab-content-cell"></td>
+        </tr>
+      </table>
+
+      <script>
+        const tabsData = {
+          1: {
+            title: "Курс «HTML, CSS та JavaScript»",
+            desc: "Вивчаємо семантичну верстку, Flexbox/Grid, роботу з DOM API та інтерактивні сценарії на практичних проєктах.",
+            badge: "Тривалість: 10 тижнів · Рівень: Початковий",
+            img: "img/htmlcssjs.jpeg",
+            bgColor: "#fff5f9",
+            borderColor: "#d97ca2",
+          },
+          2: {
+            title: "Курс «UI/UX дизайн у Figma»",
+            desc: "Проєктування інтерфейсів, Auto Layout, дизайн-системи, прототипування та підготовка кейсів для портфоліо.",
+            badge: "Тривалість: 8 тижнів · Рівень: Базовий+",
+            img: "img/ux-ui.png",
+            bgColor: "#fdf2f8",
+            borderColor: "#be185d",
+          },
+          3: {
+            title: "Курс «Основи Python»",
+            desc: "Синтаксис мови, структури даних, функції, робота з файлами та автоматизація типових задач.",
+            badge: "Тривалість: 9 тижнів · Рівень: Початковий",
+            img: "img/python.jpg",
+            bgColor: "#f5f7ff",
+            borderColor: "#4f46e5",
+          },
+          4: {
+            title: "Курс «SMM та просування»",
+            desc: "Контент-стратегії, візуальне оформлення постів, аналітика охоплень та запуск рекламних кампаній.",
+            badge: "Тривалість: 6 тижнів · Рівень: Універсальний",
+            img: "img/marketing.jpg",
+            bgColor: "#fffaf0",
+            borderColor: "#d97706",
+          },
+          5: {
+            title: "Курс «Старт у фрілансі»",
+            desc: "Оформлення профілю, комунікація із замовниками, оцінка термінів і безпечна робота над замовленнями.",
+            badge: "Тривалість: 4 тижні · Рівень: Практичний",
+            img: "img/freelance.jpg",
+            bgColor: "#f0fdf4",
+            borderColor: "#15803d",
+          },
+        };
+
+        function switchTab(tabNumber) {
+          const data = tabsData[tabNumber];
+          const contentBox = document.getElementById("tab-content-box");
+
+          contentBox.innerHTML = `
+          <div class="tab-inner">
+            <img src="${data.img}" alt="${data.title}" />
+            <div class="tab-text">
+              <h3 style="margin: 0 0 8px 0; color: #7d1d46;">${data.title}</h3>
+              <p style="margin: 0 0 10px 0;">${data.desc}</p>
+              <span style="display: inline-block; padding: 4px 10px; background: #ffeaf2; border-radius: 4px; font-weight: bold; font-size: 13px;">
+                ${data.badge}
+              </span>
+            </div>
+          </div>
+        `;
+
+          contentBox.style.backgroundColor = data.bgColor;
+          contentBox.style.borderColor = data.borderColor;
+
+          for (let i = 1; i <= 5; i++) {
+            const btn = document.getElementById("tab-btn-" + i);
+            if (i === tabNumber) {
+              btn.classList.add("active-tab");
+            } else {
+              btn.classList.remove("active-tab");
+            }
+          }
+        }
+
+        switchTab(1);
+      </script>
+
+      <a class="back-link" href="index.html">← Повернутися на головну</a>
+    </div>
+  </body>
+</html>

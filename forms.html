@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Завдання 4–5 — Валідація форм (Варіант 10)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Завдання 4–5: Валідація форм («Онлайн-курси»)</h1>
+      <p class="subtitle">
+        Перевірка коректності заповнення полів виконується під час введення
+        даних та при надсиланні форми.
+      </p>
+
+      <div class="forms-grid">
+        <div class="form-card">
+          <h2>Запис на онлайн-курс</h2>
+          <form
+            name="enrollForm"
+            onsubmit="return validateEnrollForm();"
+            novalidate
+          >
+            <div class="form-group">
+              <label for="enrollName">Ім'я та прізвище:</label>
+              <input
+                type="text"
+                id="enrollName"
+                name="name"
+                oninput="validateEnrollForm(true)"
+              />
+              <span id="enrollNameErr" class="error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="enrollEmail">Email:</label>
+              <input
+                type="email"
+                id="enrollEmail"
+                name="email"
+                oninput="validateEnrollForm(true)"
+              />
+              <span id="enrollEmailErr" class="error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="enrollCourse">Оберіть курс:</label>
+              <select
+                id="enrollCourse"
+                name="course"
+                onchange="validateEnrollForm(true)"
+              >
+                <option value="">-- Оберіть напрям --</option>
+                <option value="frontend">Frontend-розробка</option>
+                <option value="uiux">UI/UX дизайн</option>
+                <option value="python">Основи Python</option>
+              </select>
+              <span id="enrollCourseErr" class="error-msg"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Записатися</button>
+            <div id="enrollSuccess" class="success-box">
+              Заявку на курс успішно надіслано!
+            </div>
+          </form>
+        </div>
+
+        <div class="form-card">
+          <h2>Реєстрація на платформі</h2>
+          <form
+            id="registerForm"
+            onsubmit="return validateRegisterForm();"
+            novalidate
+          >
+            <div class="form-group">
+              <label for="regLogin">Логін (мін. 3 символи):</label>
+              <input
+                type="text"
+                id="regLogin"
+                oninput="validateRegisterForm(true)"
+              />
+              <span id="regLoginErr" class="error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">Email:</label>
+              <input
+                type="email"
+                id="regEmail"
+                oninput="validateRegisterForm(true)"
+              />
+              <span id="regEmailErr" class="error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regPass">Пароль (мін. 6 символів):</label>
+              <input
+                type="password"
+                id="regPass"
+                oninput="validateRegisterForm(true)"
+              />
+              <span id="regPassErr" class="error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassConfirm">Підтвердження пароля:</label>
+              <input
+                type="password"
+                id="regPassConfirm"
+                oninput="validateRegisterForm(true)"
+              />
+              <span id="regPassConfirmErr" class="error-msg"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Зареєструватися</button>
+            <div id="regSuccess" class="success-box">
+              Реєстрацію завершено успішно!
+            </div>
+          </form>
+        </div>
+
+        <div class="form-card">
+          <h2>Вхід у кабінет студента</h2>
+          <form
+            id="loginForm"
+            onsubmit="return validateLoginForm();"
+            novalidate
+          >
+            <div class="form-group">
+              <label for="loginEmail">Email:</label>
+              <input
+                type="email"
+                id="loginEmail"
+                oninput="validateLoginForm(true)"
+              />
+              <span id="loginEmailErr" class="error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Пароль:</label>
+              <input
+                type="password"
+                id="loginPassword"
+                oninput="validateLoginForm(true)"
+              />
+              <span id="loginPasswordErr" class="error-msg"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Увійти</button>
+            <div id="loginSuccess" class="success-box">
+              Вхід виконано успішно!
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <a class="back-link" href="index.html">← Повернутися на головну</a>
+    </div>
+
+    <script>
+      const emailRegex =
+        /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+
+      function setFieldState(inputEl, errEl, message) {
+        errEl.innerHTML = message;
+        if (message) {
+          inputEl.classList.add("invalid");
+          return false;
+        } else {
+          inputEl.classList.remove("invalid");
+          return true;
+        }
+      }
+
+      function validateEnrollForm(isLive = false) {
+        const nameInput = document.getElementById("enrollName");
+        const emailInput = document.getElementById("enrollEmail");
+        const courseInput = document.getElementById("enrollCourse");
+        const nameErr = document.getElementById("enrollNameErr");
+        const emailErr = document.getElementById("enrollEmailErr");
+        const courseErr = document.getElementById("enrollCourseErr");
+        const successBox = document.getElementById("enrollSuccess");
+
+        const nameVal = nameInput.value.trim();
+        const emailVal = emailInput.value.trim();
+        const courseVal = courseInput.value;
+
+        let valid = true;
+        if (nameVal.length === 0) {
+          if (!isLive || nameInput.dataset.touched) {
+            valid = setFieldState(
+              nameInput,
+              nameErr,
+              "* Дане поле обов'язкове для заповнення",
+            );
+          }
+        } else {
+          setFieldState(nameInput, nameErr, "");
+        }
+        if (!isLive) nameInput.dataset.touched = "1";
+
+        if (emailVal.length === 0) {
+          if (!isLive || emailInput.dataset.touched) {
+            valid =
+              setFieldState(emailInput, emailErr, "* Введіть email") && valid;
+          }
+        } else if (!emailRegex.test(emailVal)) {
+          valid =
+            setFieldState(emailInput, emailErr, "* Email введено невірно") &&
+            valid;
+        } else {
+          setFieldState(emailInput, emailErr, "");
+        }
+        if (!isLive) emailInput.dataset.touched = "1";
+
+        if (courseVal === "") {
+          if (!isLive || courseInput.dataset.touched) {
+            valid =
+              setFieldState(
+                courseInput,
+                courseErr,
+                "* Оберіть курс зі списку",
+              ) && valid;
+          }
+        } else {
+          setFieldState(courseInput, courseErr, "");
+        }
+        if (!isLive) courseInput.dataset.touched = "1";
+
+        if (!isLive && valid) {
+          successBox.style.display = "block";
+          return false;
+        }
+        successBox.style.display = "none";
+        return false;
+      }
+
+      function validateRegisterForm(isLive = false) {
+        const loginInput = document.getElementById("regLogin");
+        const emailInput = document.getElementById("regEmail");
+        const passInput = document.getElementById("regPass");
+        const confirmInput = document.getElementById("regPassConfirm");
+
+        const loginErr = document.getElementById("regLoginErr");
+        const emailErr = document.getElementById("regEmailErr");
+        const passErr = document.getElementById("regPassErr");
+        const confirmErr = document.getElementById("regPassConfirmErr");
+        const successBox = document.getElementById("regSuccess");
+
+        let valid = true;
+
+        if (loginInput.value.trim().length < 3) {
+          if (!isLive || loginInput.dataset.touched) {
+            valid = setFieldState(
+              loginInput,
+              loginErr,
+              "* Логін має містити мінімум 3 символи",
+            );
+          }
+        } else {
+          setFieldState(loginInput, loginErr, "");
+        }
+        if (!isLive) loginInput.dataset.touched = "1";
+
+        if (!emailRegex.test(emailInput.value.trim())) {
+          if (!isLive || emailInput.dataset.touched) {
+            valid =
+              setFieldState(
+                emailInput,
+                emailErr,
+                "* Введіть коректний email",
+              ) && valid;
+          }
+        } else {
+          setFieldState(emailInput, emailErr, "");
+        }
+        if (!isLive) emailInput.dataset.touched = "1";
+
+        if (passInput.value.length < 6) {
+          if (!isLive || passInput.dataset.touched) {
+            valid =
+              setFieldState(
+                passInput,
+                passErr,
+                "* Пароль має містити не менше 6 символів",
+              ) && valid;
+          }
+        } else {
+          setFieldState(passInput, passErr, "");
+        }
+        if (!isLive) passInput.dataset.touched = "1";
+
+        if (
+          confirmInput.value !== passInput.value ||
+          confirmInput.value.length === 0
+        ) {
+          if (!isLive || confirmInput.dataset.touched) {
+            valid =
+              setFieldState(
+                confirmInput,
+                confirmErr,
+                "* Паролі не збігаються",
+              ) && valid;
+          }
+        } else {
+          setFieldState(confirmInput, confirmErr, "");
+        }
+        if (!isLive) confirmInput.dataset.touched = "1";
+
+        if (!isLive && valid) {
+          successBox.style.display = "block";
+        } else {
+          successBox.style.display = "none";
+        }
+        return false;
+      }
+
+      function validateLoginForm(isLive = false) {
+        const emailInput = document.getElementById("loginEmail");
+        const passInput = document.getElementById("loginPassword");
+        const emailErr = document.getElementById("loginEmailErr");
+        const passErr = document.getElementById("loginPasswordErr");
+        const successBox = document.getElementById("loginSuccess");
+
+        let valid = true;
+
+        if (emailInput.value.trim() === "") {
+          if (!isLive || emailInput.dataset.touched) {
+            valid = setFieldState(
+              emailInput,
+              emailErr,
+              "* Поле email обов'язкове для заповнення",
+            );
+          }
+        } else if (!emailRegex.test(emailInput.value.trim())) {
+          valid = setFieldState(
+            emailInput,
+            emailErr,
+            "* Некоректний формат email",
+          );
+        } else {
+          setFieldState(emailInput, emailErr, "");
+        }
+        if (!isLive) emailInput.dataset.touched = "1";
+
+        if (passInput.value.trim() === "") {
+          if (!isLive || passInput.dataset.touched) {
+            valid =
+              setFieldState(
+                passInput,
+                passErr,
+                "* Поле пароля обов'язкове для заповнення",
+              ) && valid;
+          }
+        } else {
+          setFieldState(passInput, passErr, "");
+        }
+        if (!isLive) passInput.dataset.touched = "1";
+
+        if (!isLive && valid) {
+          successBox.style.display = "block";
+        } else {
+          successBox.style.display = "none";
+        }
+        return false;
+      }
+    </script>
+  </body>
+</html>

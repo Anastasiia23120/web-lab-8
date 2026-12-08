@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Завдання 2–3 — Слайдер (Варіант 10)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="page-banner">
+        <h1 style="color: #fff; margin: 0">
+          Онлайн-курси — Слайдер (Варіант 10)
+        </h1>
+      </div>
+
+      <div class="course-slider-wrapper">
+        <button
+          type="button"
+          class="slider-arrow prev-btn"
+          onclick="changeSlide(-1)"
+          aria-label="Попередній"
+        >
+          &#10094;
+        </button>
+        <div id="course-slides-track" class="course-slides-track"></div>
+        <button
+          type="button"
+          class="slider-arrow next-btn"
+          onclick="changeSlide(1)"
+          aria-label="Наступний"
+        >
+          &#10095;
+        </button>
+      </div>
+
+      <div id="slider-dots" class="slider-dots-box"></div>
+
+      <a class="back-link" href="index.html">← Повернутися на головну</a>
+    </div>
+
+    <script>
+      const slides = [
+        { img: "img/htmlcssjs.jpeg", title: "Вебверстка: HTML5 та CSS3" },
+        { img: "img/figma.jpg", title: "Інтерфейси та прототипи у Figma" },
+        { img: "img/js.jpg", title: "Інтерактивність на JavaScript" },
+        { img: "img/ux-ui.png", title: "Проєктування UI/UX систем" },
+        { img: "img/python.jpg", title: "Програмування на Python" },
+      ];
+
+      let currentStartIndex = 0;
+      const visibleCount = 3;
+
+      function renderSlider() {
+        const track = document.getElementById("course-slides-track");
+        const dotsBox = document.getElementById("slider-dots");
+        let html = "";
+
+        for (let offset = 0; offset < visibleCount; offset++) {
+          const idx = (currentStartIndex + offset) % slides.length;
+          const item = slides[idx];
+          html += `
+          <div class="course-slide-card">
+            <img src="${item.img}" alt="${item.title}" />
+            <div class="course-slide-caption">${item.title}</div>
+          </div>
+        `;
+        }
+        track.innerHTML = html;
+
+        let dotsHtml = "";
+        for (let i = 0; i < slides.length; i++) {
+          const activeClass = i === currentStartIndex ? "active" : "";
+          dotsHtml += `<span class="slider-dot ${activeClass}" onclick="goToSlide(${i})"></span>`;
+        }
+        dotsBox.innerHTML = dotsHtml;
+      }
+
+      function changeSlide(step) {
+        currentStartIndex =
+          (currentStartIndex + step + slides.length) % slides.length;
+        renderSlider();
+      }
+
+      function goToSlide(index) {
+        currentStartIndex = index;
+        renderSlider();
+      }
+
+      renderSlider();
+    </script>
+  </body>
+</html>
